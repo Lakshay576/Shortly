@@ -31,6 +31,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const storedUser = localStorage.getItem('user');
     const token = localStorage.getItem('accessToken');
     if (storedUser && token) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time rehydration from localStorage on mount
       setUser(JSON.parse(storedUser));
     }
     setLoading(false);

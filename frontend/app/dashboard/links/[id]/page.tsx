@@ -81,6 +81,7 @@ export default function LinkDetailPage() {
   }, [params.id]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- standard fetch-on-mount pattern
     load();
   }, [load]);
 

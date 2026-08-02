@@ -19,7 +19,7 @@ const STATUS_ICON: Record<TrustStatus, typeof ShieldCheck> = {
 
 const STATUS_MESSAGE: Record<TrustStatus, string> = {
   trusted: 'This link looks safe to open.',
-  unverified: "We haven't fully verified this link yet — proceed with normal caution.",
+  unverified: "We haven&apos;t fully verified this link yet — proceed with normal caution.",
   caution: 'Some signals here are concerning. Double-check before opening.',
   malicious: 'This link has been flagged as malicious. We recommend not opening it.',
 };
@@ -98,7 +98,7 @@ export default function VerifyPage() {
           Not sure about a link? Check it first.
         </h1>
         <p className="text-muted mb-8">
-          Paste any short link below to see where it actually goes and whether it's been flagged
+          Paste any short link below to see where it actually goes and whether it&apos;s been flagged
           — no account needed.
         </p>
 

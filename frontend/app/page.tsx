@@ -57,7 +57,7 @@ export default function HomePage() {
           Shorten a link. Know exactly where it goes.
         </h1>
         <p className="text-muted mb-10 max-w-lg">
-          Every link gets a trust score the moment it's created — HTTPS, domain
+          Every link gets a trust score the moment it&apos;s created — HTTPS, domain
           reputation, and community reports, checked before anyone clicks.
         </p>
 
