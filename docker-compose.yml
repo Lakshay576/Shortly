@@ -2,7 +2,7 @@ x-backend-env: &backend-env
   NODE_ENV: production
   PORT: 4000
   BASE_DOMAIN: ${BASE_DOMAIN:-localhost}
-  DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-9366704422}@postgres:5432/url_shortener
+  DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/url_shortener
   REDIS_URL: redis://redis:6379
   JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
   JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
@@ -19,7 +19,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-936670}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: url_shortener
     volumes:
       - pg_data:/var/lib/postgresql/data
