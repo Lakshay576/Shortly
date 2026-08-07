@@ -74,9 +74,9 @@ export default function AdminReportsPage() {
         <div className="space-y-4">
           {reports.map((r) => (
             <Card key={r.id}>
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-3 mb-1">
+              <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
+                <div className="min-w-0 w-full">
+                  <div className="flex flex-wrap items-center gap-3 mb-1">
                     <span className="font-mono text-signal font-medium">{r.short_code}</span>
                     <StatusBeacon status={r.trust_status as TrustStatus} size="sm" />
                     <span className="text-xs text-trust-caution font-mono">
@@ -96,14 +96,14 @@ export default function AdminReportsPage() {
                     {new Date(r.last_reported_at).toLocaleDateString()}
                   </p>
                 </div>
-                <div className="flex flex-col gap-2 shrink-0">
-                  <Button variant="danger" size="sm" onClick={() => markMalicious(r.id)}>
+                <div className="flex flex-row sm:flex-col gap-2 shrink-0 w-full sm:w-auto">
+                  <Button variant="danger" size="sm" onClick={() => markMalicious(r.id)} className="flex-1 sm:flex-none">
                     Mark malicious
                   </Button>
-                  <Button variant="secondary" size="sm" onClick={() => deactivate(r.id)}>
+                  <Button variant="secondary" size="sm" onClick={() => deactivate(r.id)} className="flex-1 sm:flex-none">
                     Deactivate
                   </Button>
-                  <Button variant="ghost" size="sm" onClick={() => dismiss(r.id)}>
+                  <Button variant="ghost" size="sm" onClick={() => dismiss(r.id)} className="flex-1 sm:flex-none">
                     Dismiss (mark trusted)
                   </Button>
                 </div>

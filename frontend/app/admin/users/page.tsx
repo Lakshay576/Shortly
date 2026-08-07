@@ -16,17 +16,25 @@ export default function AdminUsersPage() {
   const { user: currentUser } = useAuth();
   const [result, setResult] = useState<PaginatedResult<AdminUser> | null>(null);
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [planFilter, setPlanFilter] = useState('');
   const [offset, setOffset] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 400);
+    return () => clearTimeout(timeout);
+  }, [search]);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
       const params = new URLSearchParams();
-      if (search) params.set('search', search);
+      if (debouncedSearch) params.set('search', debouncedSearch);
       if (planFilter) params.set('plan', planFilter);
       params.set('limit', String(PAGE_SIZE));
       params.set('offset', String(offset));
@@ -35,10 +43,9 @@ export default function AdminUsersPage() {
     } finally {
       setLoading(false);
     }
-  }, [search, planFilter, offset]);
+  }, [debouncedSearch, planFilter, offset]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- standard fetch-on-mount / filter-change pattern
     load();
   }, [load]);
 
@@ -54,7 +61,7 @@ export default function AdminUsersPage() {
 
   return (
     <div>
-      <div className="flex gap-3 mb-6">
+      <div className="flex flex-col sm:flex-row gap-3 mb-6">
         <div className="flex-1 relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
           <Input
@@ -90,70 +97,72 @@ export default function AdminUsersPage() {
         <p className="text-muted font-mono text-sm">Loading…</p>
       ) : (
         <Card className="p-0 overflow-hidden">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-line bg-line/30 text-left text-xs uppercase tracking-wide text-muted">
-                <th className="px-4 py-3 font-medium">User</th>
-                <th className="px-4 py-3 font-medium">Plan</th>
-                <th className="px-4 py-3 font-medium">Role</th>
-                <th className="px-4 py-3 font-medium">Links</th>
-                <th className="px-4 py-3 font-medium">Status</th>
-                <th className="px-4 py-3 font-medium">Joined</th>
-              </tr>
-            </thead>
-            <tbody>
-              {result?.items.map((u) => (
-                <tr key={u.id} className="border-b border-line last:border-0 hover:bg-line/10">
-                  <td className="px-4 py-3">
-                    <div className="font-medium">{u.name || '—'}</div>
-                    <div className="text-xs text-muted">{u.email}</div>
-                  </td>
-                  <td className="px-4 py-3">
-                    <select
-                      value={u.plan}
-                      onChange={(e) => updateField(u.id, 'plan', e.target.value)}
-                      className="text-xs border border-line rounded px-1.5 py-1 bg-white"
-                    >
-                      {PLANS.map((p) => (
-                        <option key={p} value={p}>
-                          {p}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                  <td className="px-4 py-3">
-                    <select
-                      value={u.role}
-                      disabled={u.id === currentUser?.id}
-                      onChange={(e) => updateField(u.id, 'role', e.target.value)}
-                      className="text-xs border border-line rounded px-1.5 py-1 bg-white disabled:opacity-50"
-                    >
-                      {ROLES.map((r) => (
-                        <option key={r} value={r}>
-                          {r}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                  <td className="px-4 py-3 font-mono">{u.link_count}</td>
-                  <td className="px-4 py-3">
-                    <button
-                      onClick={() => updateField(u.id, 'isActive', !u.is_active)}
-                      disabled={u.id === currentUser?.id}
-                      className={`text-xs px-2 py-1 rounded font-mono disabled:opacity-50 ${
-                        u.is_active ? 'bg-trust-trusted/10 text-trust-trusted' : 'bg-trust-malicious/10 text-trust-malicious'
-                      }`}
-                    >
-                      {u.is_active ? 'active' : 'suspended'}
-                    </button>
-                  </td>
-                  <td className="px-4 py-3 font-mono text-xs text-muted">
-                    {new Date(u.created_at).toLocaleDateString()}
-                  </td>
-                </tr>
+         <div className="overflow-x-auto">
+  <table className="w-full text-sm min-w-[640px]">
+    <thead>
+      <tr className="border-b border-line bg-line/30 text-left text-xs uppercase tracking-wide text-muted">
+        <th className="px-4 py-3 font-medium">User</th>
+        <th className="px-4 py-3 font-medium">Plan</th>
+        <th className="px-4 py-3 font-medium">Role</th>
+        <th className="px-4 py-3 font-medium">Links</th>
+        <th className="px-4 py-3 font-medium">Status</th>
+        <th className="px-4 py-3 font-medium">Joined</th>
+      </tr>
+    </thead>
+    <tbody>
+      {result?.items.map((u) => (
+        <tr key={u.id} className="border-b border-line last:border-0 hover:bg-line/10">
+          <td className="px-4 py-3">
+            <div className="font-medium">{u.name || '—'}</div>
+            <div className="text-xs text-muted">{u.email}</div>
+          </td>
+          <td className="px-4 py-3">
+            <select
+              value={u.plan}
+              onChange={(e) => updateField(u.id, 'plan', e.target.value)}
+              className="text-xs border border-line rounded px-1.5 py-1 bg-white"
+            >
+              {PLANS.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
               ))}
-            </tbody>
-          </table>
+            </select>
+          </td>
+          <td className="px-4 py-3">
+            <select
+              value={u.role}
+              disabled={u.id === currentUser?.id}
+              onChange={(e) => updateField(u.id, 'role', e.target.value)}
+              className="text-xs border border-line rounded px-1.5 py-1 bg-white disabled:opacity-50"
+            >
+              {ROLES.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
+          </td>
+          <td className="px-4 py-3 font-mono">{u.link_count}</td>
+          <td className="px-4 py-3">
+            <button
+              onClick={() => updateField(u.id, 'isActive', !u.is_active)}
+              disabled={u.id === currentUser?.id}
+              className={`text-xs px-2 py-1 rounded font-mono disabled:opacity-50 ${
+                u.is_active ? 'bg-trust-trusted/10 text-trust-trusted' : 'bg-trust-malicious/10 text-trust-malicious'
+              }`}
+            >
+              {u.is_active ? 'active' : 'suspended'}
+            </button>
+          </td>
+          <td className="px-4 py-3 font-mono text-xs text-muted">
+            {new Date(u.created_at).toLocaleDateString()}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
 
           {result && result.total > PAGE_SIZE && (
             <div className="flex items-center justify-between px-4 py-3 border-t border-line text-sm">

@@ -76,47 +76,49 @@ export default function AdminLinksPage() {
 
   return (
     <div>
-      <div className="flex gap-3 mb-6">
-        <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
-          <Input
-            placeholder="Search by short code or destination…"
-            value={search}
-            onChange={(e) => {
-              setOffset(0);
-              setSearch(e.target.value);
-            }}
-            className="pl-9"
-          />
-        </div>
-        <select
-          value={trustFilter}
-          onChange={(e) => {
-            setOffset(0);
-            setTrustFilter(e.target.value);
-          }}
-          className="px-3 py-2 text-sm border border-line rounded bg-white"
-        >
-          <option value="">All trust levels</option>
-          {TRUST_STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
-        <select
-          value={activeFilter}
-          onChange={(e) => {
-            setOffset(0);
-            setActiveFilter(e.target.value);
-          }}
-          className="px-3 py-2 text-sm border border-line rounded bg-white"
-        >
-          <option value="">All statuses</option>
-          <option value="true">Active</option>
-          <option value="false">Deactivated</option>
-        </select>
-      </div>
+    <div className="flex flex-col sm:flex-row gap-3 mb-6">
+  <div className="flex-1 relative">
+    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
+    <Input
+      placeholder="Search by short code or destination…"
+      value={search}
+      onChange={(e) => {
+        setOffset(0);
+        setSearch(e.target.value);
+      }}
+      className="pl-9"
+    />
+  </div>
+  <div className="flex gap-3">
+    <select
+      value={trustFilter}
+      onChange={(e) => {
+        setOffset(0);
+        setTrustFilter(e.target.value);
+      }}
+      className="flex-1 sm:flex-none px-3 py-2 text-sm border border-line rounded bg-white"
+    >
+      <option value="">All trust levels</option>
+      {TRUST_STATUSES.map((s) => (
+        <option key={s} value={s}>
+          {s}
+        </option>
+      ))}
+    </select>
+    <select
+      value={activeFilter}
+      onChange={(e) => {
+        setOffset(0);
+        setActiveFilter(e.target.value);
+      }}
+      className="flex-1 sm:flex-none px-3 py-2 text-sm border border-line rounded bg-white"
+    >
+      <option value="">All statuses</option>
+      <option value="true">Active</option>
+      <option value="false">Deactivated</option>
+    </select>
+  </div>
+</div>
 
       {error && <p className="text-sm text-trust-malicious mb-4">{error}</p>}
 
@@ -124,68 +126,70 @@ export default function AdminLinksPage() {
         <p className="text-muted font-mono text-sm">Loading…</p>
       ) : (
         <Card className="p-0 overflow-hidden">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-line bg-line/30 text-left text-xs uppercase tracking-wide text-muted">
-                <th className="px-4 py-3 font-medium">Link</th>
-                <th className="px-4 py-3 font-medium">Owner</th>
-                <th className="px-4 py-3 font-medium">Trust</th>
-                <th className="px-4 py-3 font-medium">Reports</th>
-                <th className="px-4 py-3 font-medium">Status</th>
-                <th className="px-4 py-3 font-medium text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {result?.items.map((link) => (
-                <tr key={link.id} className="border-b border-line last:border-0 hover:bg-line/10">
-                  <td className="px-4 py-3">
-                    <div className="font-mono text-signal">{link.short_code}</div>
-                    <div className="text-xs text-muted truncate max-w-xs">{link.long_url}</div>
-                  </td>
-                  <td className="px-4 py-3 text-muted text-xs">{link.owner_email || 'anonymous'}</td>
-                  <td className="px-4 py-3">
-                    <select
-                      value={link.trust_status}
-                      onChange={(e) => setTrustStatus(link.id, e.target.value)}
-                      className="text-xs border border-line rounded px-1.5 py-1 bg-white"
-                    >
-                      {TRUST_STATUSES.map((s) => (
-                        <option key={s} value={s}>
-                          {s}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                  <td className="px-4 py-3 font-mono">
-                    {Number(link.report_count) > 0 ? (
-                      <span className="text-trust-caution">{link.report_count}</span>
-                    ) : (
-                      <span className="text-muted">0</span>
-                    )}
-                  </td>
-                  <td className="px-4 py-3">
-                    <button
-                      onClick={() => toggleActive(link.id, link.is_active)}
-                      className={`text-xs px-2 py-1 rounded font-mono ${
-                        link.is_active ? 'bg-trust-trusted/10 text-trust-trusted' : 'bg-trust-malicious/10 text-trust-malicious'
-                      }`}
-                    >
-                      {link.is_active ? 'active' : 'deactivated'}
-                    </button>
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <button
-                      onClick={() => deleteLink(link.id, link.short_code)}
-                      className="p-1.5 rounded hover:bg-line/60 text-muted hover:text-trust-malicious"
-                      aria-label="Delete link"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </td>
-                </tr>
+         <div className="overflow-x-auto">
+  <table className="w-full text-sm min-w-[720px]">
+    <thead>
+      <tr className="border-b border-line bg-line/30 text-left text-xs uppercase tracking-wide text-muted">
+        <th className="px-4 py-3 font-medium">Link</th>
+        <th className="px-4 py-3 font-medium">Owner</th>
+        <th className="px-4 py-3 font-medium">Trust</th>
+        <th className="px-4 py-3 font-medium">Reports</th>
+        <th className="px-4 py-3 font-medium">Status</th>
+        <th className="px-4 py-3 font-medium text-right">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {result?.items.map((link) => (
+        <tr key={link.id} className="border-b border-line last:border-0 hover:bg-line/10">
+          <td className="px-4 py-3">
+            <div className="font-mono text-signal">{link.short_code}</div>
+            <div className="text-xs text-muted truncate max-w-xs">{link.long_url}</div>
+          </td>
+          <td className="px-4 py-3 text-muted text-xs">{link.owner_email || 'anonymous'}</td>
+          <td className="px-4 py-3">
+            <select
+              value={link.trust_status}
+              onChange={(e) => setTrustStatus(link.id, e.target.value)}
+              className="text-xs border border-line rounded px-1.5 py-1 bg-white"
+            >
+              {TRUST_STATUSES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
               ))}
-            </tbody>
-          </table>
+            </select>
+          </td>
+          <td className="px-4 py-3 font-mono">
+            {Number(link.report_count) > 0 ? (
+              <span className="text-trust-caution">{link.report_count}</span>
+            ) : (
+              <span className="text-muted">0</span>
+            )}
+          </td>
+          <td className="px-4 py-3">
+            <button
+              onClick={() => toggleActive(link.id, link.is_active)}
+              className={`text-xs px-2 py-1 rounded font-mono ${
+                link.is_active ? 'bg-trust-trusted/10 text-trust-trusted' : 'bg-trust-malicious/10 text-trust-malicious'
+              }`}
+            >
+              {link.is_active ? 'active' : 'deactivated'}
+            </button>
+          </td>
+          <td className="px-4 py-3 text-right">
+            <button
+              onClick={() => deleteLink(link.id, link.short_code)}
+              className="p-1.5 rounded hover:bg-line/60 text-muted hover:text-trust-malicious"
+              aria-label="Delete link"
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
 
           {result && result.total > PAGE_SIZE && (
             <div className="flex items-center justify-between px-4 py-3 border-t border-line text-sm">

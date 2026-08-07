@@ -55,7 +55,7 @@ export default function AdminOverviewPage() {
 
   return (
     <div className="space-y-8">
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <StatCard label="Total Users" value={stats.totalUsers} sublabel={`+${stats.newUsersLast7Days} this week`} />
         <StatCard label="Total Links" value={stats.totalLinks} sublabel={`${stats.activeLinks} active`} />
         <StatCard label="Total Clicks" value={stats.totalClicks} />
@@ -116,33 +116,35 @@ export default function AdminOverviewPage() {
       </div>
 
       <Card>
-        <h3 className="font-display font-semibold text-sm mb-4">Top links by clicks</h3>
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-left text-xs uppercase tracking-wide text-muted border-b border-line">
-              <th className="pb-2 font-medium">Link</th>
-              <th className="pb-2 font-medium">Owner</th>
-              <th className="pb-2 font-medium">Trust</th>
-              <th className="pb-2 font-medium text-right">Clicks</th>
-            </tr>
-          </thead>
-          <tbody>
-            {topLinks.map((link) => (
-              <tr key={link.id} className="border-b border-line last:border-0">
-                <td className="py-2">
-                  <span className="font-mono text-signal">{link.short_code}</span>
-                  <span className="text-xs text-muted ml-2 truncate">{link.long_url}</span>
-                </td>
-                <td className="py-2 text-muted">{link.owner_email || 'anonymous'}</td>
-                <td className="py-2">
-                  <StatusBeacon status={link.trust_status as TrustStatus} size="sm" showLabel={false} />
-                </td>
-                <td className="py-2 text-right font-mono">{link.click_count}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Card>
+  <h3 className="font-display font-semibold text-sm mb-4">Top links by clicks</h3>
+  <div className="max-h-72 overflow-y-auto sm:max-h-none sm:overflow-visible">
+    <table className="w-full text-sm">
+      <thead>
+        <tr className="text-left text-xs uppercase tracking-wide text-muted border-b border-line">
+          <th className="pb-2 font-medium">Link</th>
+          <th className="pb-2 font-medium">Owner</th>
+          <th className="pb-2 font-medium">Trust</th>
+          <th className="pb-2 font-medium text-right">Clicks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {topLinks.map((link) => (
+          <tr key={link.id} className="border-b border-line last:border-0">
+            <td className="py-2">
+              <span className="font-mono text-signal">{link.short_code}</span>
+              <span className="text-xs text-muted ml-2 truncate">{link.long_url}</span>
+            </td>
+            <td className="py-2 text-muted">{link.owner_email || 'anonymous'}</td>
+            <td className="py-2">
+              <StatusBeacon status={link.trust_status as TrustStatus} size="sm" showLabel={false} />
+            </td>
+            <td className="py-2 text-right font-mono">{link.click_count}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Card>
     </div>
   );
 }

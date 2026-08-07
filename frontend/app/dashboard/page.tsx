@@ -121,8 +121,8 @@ export default function DashboardPage() {
             <thead>
               <tr className="border-b border-line bg-line/30 text-left text-xs uppercase tracking-wide text-muted">
                 <th className="px-4 py-3 font-medium">Link</th>
-                <th className="px-4 py-3 font-medium">Trust</th>
-                <th className="px-4 py-3 font-medium">Clicks</th>
+                <th className="hidden sm:table-cell px-4 py-3 font-medium">Trust</th>
+                <th className="hidden sm:table-cell px-4 py-3 font-medium">Clicks</th>
                 <th className="px-4 py-3 font-medium">Created</th>
                 <th className="px-4 py-3 font-medium text-right">Actions</th>
               </tr>
@@ -132,12 +132,12 @@ export default function DashboardPage() {
                 <tr key={url.id} className="border-b border-line last:border-0 hover:bg-line/10">
                   <td className="px-4 py-3">
                     <div className="font-mono text-signal font-medium">{url.short_code}</div>
-                    <div className="text-xs text-muted truncate max-w-xs">{url.long_url}</div>
+                    <div className="hidden sm:table-cell text-xs text-muted truncate max-w-xs">{url.long_url}</div>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="hidden sm:table-cell px-4 py-3">
                     <StatusBeacon status={url.trust_status} size="sm" />
                   </td>
-                  <td className="px-4 py-3 font-mono">{url.click_count}</td>
+                  <td className="hidden sm:table-cell px-4 py-3 font-mono">{url.click_count}</td>
                   <td className="px-4 py-3 font-mono text-xs text-muted">
                     {new Date(url.created_at).toLocaleDateString()}
                   </td>

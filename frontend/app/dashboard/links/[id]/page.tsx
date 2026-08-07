@@ -113,50 +113,50 @@ export default function LinkDetailPage() {
         Back to dashboard
       </Link>
 
-      <div className="flex items-start justify-between mb-8">
-        <div>
-          <div className="flex items-center gap-3 mb-2">
-            <h1 className="font-mono text-2xl font-medium text-signal">{url.short_code}</h1>
-            <StatusBeacon status={url.trust_status} />
-          </div>
-          <div className="flex items-center gap-2 mb-1.5">
-            <a
-              href={url.shortUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-sm text-ink hover:text-signal"
-            >
-              {url.shortUrl.replace(/^https?:\/\//, '')}
-            </a>
-            <button
-              onClick={() => {
-                navigator.clipboard.writeText(url.shortUrl);
-                setCopied(true);
-                setTimeout(() => setCopied(false), 1500);
-              }}
-              className="p-1 rounded hover:bg-line/60"
-              aria-label="Copy short link"
-            >
-              {copied ? <Check className="w-3.5 h-3.5 text-trust-trusted" /> : <Copy className="w-3.5 h-3.5 text-muted" />}
-            </button>
-          </div>
-          <p className="text-muted text-sm truncate max-w-lg">{url.long_url}</p>
-        </div>
-        <a
-          href={`${API_URL}/api/urls/${url.id}/qrcode`}
-          download={`${url.short_code}-qr.png`}
-          className="flex flex-col items-center gap-2"
-        >
-          <img
-            src={`${API_URL}/api/urls/${url.id}/qrcode`}
-            alt={`QR code for ${url.short_code}`}
-            className="w-24 h-24 border border-line rounded-md"
-          />
-          <span className="text-xs text-muted flex items-center gap-1">
-            <Download className="w-3 h-3" /> Save
-          </span>
-        </a>
-      </div>
+     <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-8">
+  <div className="min-w-0 w-full">
+    <div className="flex items-center gap-3 mb-2">
+      <h1 className="font-mono text-2xl font-medium text-signal">{url.short_code}</h1>
+      <StatusBeacon status={url.trust_status} />
+    </div>
+    <div className="flex items-center gap-2 mb-1.5 min-w-0">
+      <a
+        href={url.shortUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-mono text-sm text-ink hover:text-signal truncate"
+      >
+        {url.shortUrl.replace(/^https?:\/\//, '')}
+      </a>
+      <button
+        onClick={() => {
+          navigator.clipboard.writeText(url.shortUrl);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1500);
+        }}
+        className="p-1 rounded hover:bg-line/60 shrink-0"
+        aria-label="Copy short link"
+      >
+        {copied ? <Check className="w-3.5 h-3.5 text-trust-trusted" /> : <Copy className="w-3.5 h-3.5 text-muted" />}
+      </button>
+    </div>
+    <p className="text-muted text-sm truncate">{url.long_url}</p>
+  </div>
+  <a
+    href={`${API_URL}/api/urls/${url.id}/qrcode`}
+    download={`${url.short_code}-qr.png`}
+    className="flex flex-col items-center gap-2 shrink-0 self-start"
+  >
+    <img
+      src={`${API_URL}/api/urls/${url.id}/qrcode`}
+      alt={`QR code for ${url.short_code}`}
+      className="w-20 h-20 sm:w-24 sm:h-24 border border-line rounded-md"
+    />
+    <span className="text-xs text-muted flex items-center gap-1">
+      <Download className="w-3 h-3" /> Save
+    </span>
+  </a>
+</div>
 
       <div className="grid grid-cols-3 gap-6 mb-8">
         <Card>
