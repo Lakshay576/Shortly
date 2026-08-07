@@ -1,10 +1,13 @@
 export type TrustStatus = 'trusted' | 'unverified' | 'caution' | 'malicious';
 
+export type UserRole = 'user' | 'super_admin';
+
 export interface User {
   id: string;
   email: string;
   name: string | null;
   plan: string;
+  role: UserRole;
 }
 
 export interface ShortUrl {

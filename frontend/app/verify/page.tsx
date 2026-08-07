@@ -105,7 +105,7 @@ export default function VerifyPage() {
         <form onSubmit={handleSubmit} className="flex gap-3">
           <div className="flex-1">
             <Input
-              placeholder="e.g. localhost:4000/abc1234"
+              placeholder="Enter full url"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               required

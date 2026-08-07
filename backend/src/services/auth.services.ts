@@ -69,7 +69,7 @@ export async function issueTokens({
   return {
     accessToken,
     refreshToken,
-    user: { id: user.id, email: user.email, name: user.name, plan: user.plan },
+    user: { id: user.id, email: user.email, name: user.name, plan: user.plan, role: user.role },
   };
 }
 

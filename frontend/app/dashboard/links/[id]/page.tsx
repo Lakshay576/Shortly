@@ -22,7 +22,7 @@ function StatBlock({ label, value }: { label: string; value: string | number }) 
   return (
     <div>
       <p className="text-xs uppercase tracking-wide text-muted mb-1">{label}</p>
-      <p className="font-mono text-2xl font-medium">{value}</p>
+      <p className="font-mono text-sm md:text-2xl font-medium">{value}</p>
     </div>
   );
 }
@@ -55,6 +55,7 @@ function BreakdownList({ title, items }: { title: string; items: { label: string
     </Card>
   );
 }
+
 
 export default function LinkDetailPage() {
   const params = useParams<{ id: string }>();

@@ -8,6 +8,7 @@ import authRoutes from './routes/auth.routes';
 import urlRoutes from './routes/url.routes';
 import redirectRoutes from './routes/redirect.routes';
 import verificationRoutes from './routes/verification.routes';
+import adminRoutes from './routes/admin.routes';
 import healthRoutes from './routes/health.routes';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { generalLimiter } from './middleware/rateLimiter';
@@ -34,6 +35,7 @@ app.use('/health', healthRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/urls', generalLimiter, urlRoutes);
 app.use('/api/verify', verificationRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use('/', redirectRoutes);
 

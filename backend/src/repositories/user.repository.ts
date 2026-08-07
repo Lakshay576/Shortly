@@ -13,7 +13,7 @@ export async function createUser({
   const { rows } = await query<User>(
     `INSERT INTO users (email, password_hash, name)
      VALUES ($1, $2, $3)
-     RETURNING id, email, name, plan, is_active, created_at`,
+     RETURNING id, email, name, plan, role, is_active, created_at`,
     [email, passwordHash, name]
   );
   return rows[0];
@@ -26,7 +26,7 @@ export async function findByEmail(email: string): Promise<UserRow | null> {
 
 export async function findById(id: string): Promise<User | null> {
   const { rows } = await query<User>(
-    `SELECT id, email, name, plan, is_active, created_at FROM users WHERE id = $1`,
+    `SELECT id, email, name, plan, role, is_active, created_at FROM users WHERE id = $1`,
     [id]
   );
   return rows[0] || null;
