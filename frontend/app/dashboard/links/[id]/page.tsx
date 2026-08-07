@@ -147,11 +147,12 @@ export default function LinkDetailPage() {
     download={`${url.short_code}-qr.png`}
     className="flex flex-col items-center gap-2 shrink-0 self-start"
   >
-    <img
-      src={`${API_URL}/api/urls/${url.id}/qrcode`}
-      alt={`QR code for ${url.short_code}`}
-      className="w-20 h-20 sm:w-24 sm:h-24 border border-line rounded-md"
-    />
+    {/* eslint-disable-next-line @next/next/no-img-element -- QR code is dynamically generated, not a static asset */}
+<img
+  src={`${API_URL}/api/urls/${url.id}/qrcode`}
+  alt={`QR code for ${url.short_code}`}
+  className="w-20 h-20 sm:w-24 sm:h-24 border border-line rounded-md"
+/>
     <span className="text-xs text-muted flex items-center gap-1">
       <Download className="w-3 h-3" /> Save
     </span>

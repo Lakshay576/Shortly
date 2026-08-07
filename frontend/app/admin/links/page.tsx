@@ -4,7 +4,6 @@ import { useEffect, useState, useCallback } from 'react';
 import { Search, Trash2 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
-import { StatusBeacon } from '@/components/StatusBeacon';
 import { api, ApiClientError } from '@/lib/api';
 import { AdminLink, PaginatedResult } from '@/types/admin.types';
 import { TrustStatus } from '@/types/api.types';

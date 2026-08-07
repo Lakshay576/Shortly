@@ -46,8 +46,9 @@ export default function AdminUsersPage() {
   }, [debouncedSearch, planFilter, offset]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- standard fetch-on-mount / filter-change pattern
+  load();
+}, [load]);
 
   async function updateField(id: string, field: 'plan' | 'role' | 'isActive', value: string | boolean) {
     setError(null);
