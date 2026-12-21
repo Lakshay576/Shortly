@@ -222,11 +222,3 @@ See `backend/.env.example` and `frontend/.env.local` — the important ones:
 GitHub Actions (`.github/workflows/ci.yml`) runs on every push/PR to `main`:
 type-checking and building both backend and frontend, plus validating that both
 Docker images actually build successfully.
-
-## Roadmap / not yet built
-
-- Custom domain support with DNS verification
-- Link expiration background sweep (currently checked inline at redirect time)
-- Password-protected links
-- Webhook notifications on click events
-- Public API key tier (separate from dashboard JWT auth)
